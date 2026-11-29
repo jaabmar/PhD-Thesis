@@ -3,11 +3,46 @@
 
 \section{Summary}
 
-In Chapter~\ref{chap:confounding-test}, we combined randomized trials with marginal sensitivity analysis to test whether unobserved confounding exceeds a specified strength \(\Gamma \ge 1\), and inverted these tests to obtain an asymptotically valid lower bound \(\widehat{\Gamma}_{\mathrm{LB}}^{\star}\) on the true confounding strength \(\Gamma^{\star}\). Across synthetic and semi-synthetic experiments, we confirmed the finite-sample validity of the tests, and on the Women's Health Initiative we showed that the lower bound separates meaningful confounding from negligible residual bias where a binary test flags both.
+In Chapter~\ref{chap:confounding-test}, we combined randomized
+trials with marginal sensitivity analysis to construct statistical
+tests for whether unobserved confounding exceeds a specified
+strength \(\Gamma \geq 1\). By inverting these tests, we obtained
+an asymptotically valid lower confidence bound
+\(\widehat{\Gamma}_{\mathrm{LB}}^{\star}\) on the true confounding
+strength \(\Gamma^{\star}\).
+Through synthetic and semi-synthetic experiments, we evaluated
+the finite-sample validity and power of the proposed tests.
+Using data from the Women's Health Initiative, we demonstrated
+how the lower bound can distinguish between practically relevant
+and negligible confounding, overcoming a limitation of binary
+tests for the presence of unobserved confounding.
 
-In Chapter~\ref{chap:privpgd}, we introduced PrivPGD for differentially private tabular data synthesis based on particle gradient descent. We embed the discretized domain, project noisy signed marginals onto probability measures under the sliced \(1\)-Wasserstein distance, and optimize synthetic particles on GPU under a squared sliced \(2\)-Wasserstein objective, with differentiable domain-specific constraints added as private penalty terms. Across real-world tabular benchmarks, PrivPGD scaled to large datasets and full two-way marginal workloads, ranked among the strongest methods on statistical and downstream metrics, and protected targeted population-level statistics with little loss in utility.
+In Chapter~\ref{chap:privpgd}, we introduced PrivPGD, a method
+for differentially private tabular data synthesis based on
+optimal transport and particle gradient descent.
+We embedded the discretized data domain into a Euclidean space,
+projected noisy signed marginals onto probability measures
+using the sliced \(1\)-Wasserstein distance, and optimized
+synthetic particles using a squared sliced \(2\)-Wasserstein
+objective. The resulting optimization framework accommodates
+differentiable domain-specific constraints.
+Across real-world tabular benchmarks, PrivPGD scaled to large
+datasets and collections of marginals and consistently achieved
+competitive or superior performance on statistical and downstream
+utility metrics.
 
-In Chapter~\ref{chap:cpfuse}, we developed CP-Fuse, an inference-time method that fuses two language models trained on data with disjoint sets of copyrighted material. At each decoding step, we solve a local minimax KL problem whose solution takes a log-linear logit-fusion form with history-dependent weights, which prevents either base model from dominating generation. On overfitted text and code models, we showed that CP-Fuse substantially reduces verbatim and approximate regurgitation compared to the base models and fixed-weight fusion while preserving code correctness and text fluency, and that it remains effective when wrapped around training-time safeguards such as Goldfish loss and early stopping as well as under prefix-prompt extraction.
+In Chapter~\ref{chap:cpfuse}, we developed CP-Fuse, an
+inference-time method that combines two language models trained
+on datasets containing disjoint sets of copyrighted material.
+By solving a local minimax KL divergence problem at each
+decoding step, CP-Fuse adaptively weights the base models'
+logits to reduce the likelihood of reproducing memorized
+content. Across text and code generation experiments, CP-Fuse
+substantially reduced verbatim and near-verbatim reproduction
+compared to the base models and fixed-weight fusion while
+maintaining generation quality. It remained effective when
+combined with training-time defenses and under prefix-based
+extraction attacks.
 
 \section{Limitations}
 
@@ -19,10 +54,45 @@ For CP-Fuse in Chapter~\ref{chap:cpfuse}, we rely on separability of copyrighted
 
 \section{Future Work}
 
-For quantifying hidden confounding, we have already extended diagnosis from average treatment effects to localized bias in small subgroups using kernel-based tests \citep{debartolomeis2024detecting}. Several open questions remain: we can design sensitivity models that account for how strongly hidden confounders relate to the outcomes, extend quantitative bounds to settings with multiple observational studies and no randomized trial \citep{karlsson2023detecting}, and identify which omitted covariates or study-design choices drive the detected confounding.
+Our approach in Chapter~\ref{chap:confounding-test} relies on
+CATE transportability (\Cref{asm:confounding-transportability})
+and covariate support overlap. Violations of transportability
+may be mistaken for unobserved confounding, while confounding
+outside the trial's covariate support cannot be assessed.
+Furthermore, because our tests target the average treatment
+effect, they may fail to detect confounding bias that cancels
+across subgroups, a limitation we address in subsequent work
+\citep{debartolomeis2024detecting}. Finally, the marginal
+sensitivity model can yield loose lower bounds even
+asymptotically, particularly when unobserved confounders are
+weakly associated with the potential outcomes
+(Appendix~\ref{app:confounding-msm-tightness}).
 
-For PrivPGD, a natural next step is to explore regularization penalties that introduce a stronger inductive bias in high-noise regimes, similar to the maximum-entropy bias of graphical models \citep{mckenna2019graphical}, without losing the scalability of particle optimization. Another direction we consider promising is designing domain-specific embeddings and differentiable constraints for unordered categorical or structured features, and characterizing more precisely when particle, graphical-model, or query-based synthesizers are preferable across privacy budgets and dataset sizes.
+In Chapter~\ref{chap:privpgd}, PrivPGD shows the clearest
+advantages at moderate privacy budgets and for large collections
+of marginals. Under stricter privacy budgets, the increased noise
+makes graphical-model and query-based methods more competitive
+(Appendix~\ref{app:privpgd-low-eps}).
+Furthermore, PrivPGD depends on the choice of domain embedding.
+While the default embedding captures the geometry of discretized
+continuous and ordinal variables, unordered categorical and
+geographic features may benefit from alternative embeddings.
 
-For CP-Fuse, the main open challenge is satisfying the separability assumption without retraining multiple foundation models from scratch. One practical route we see is pairing a shared base model trained on non-sensitive data with separate adapters fine-tuned on non-overlapping protected splits, combined with deduplication to keep repeated passages in the same split. Extending fusion to more than two models (building on Appendix~\ref{app:cpfuse-variants}) and combining it with training-time defenses \citep{hans2024like} or modular retrieval architectures \citep{min2023silo,golatkar2024cpr} on larger copyrighted corpora are natural next steps.
+In Chapter~\ref{chap:cpfuse}, CP-Fuse relies on the separability
+of copyrighted material across the training datasets of the
+base models. This assumption is difficult to ensure in practice,
+as copyrighted material may appear in duplicated, quoted, or
+modified form across datasets. As shown in
+Appendix~\ref{app:cpfuse-separability}, protection deteriorates
+as the overlap increases. Moreover, running multiple
+base models increases the computational cost of inference
+(Appendix~\ref{app:cpfuse-compute}). Finally, our evaluation
+focuses on verbatim and approximate reproduction in controlled
+experimental settings, rather than establishing legal copyright
+compliance in real-world deployments.
 
-Across the three settings we study in this thesis, formal criteria are most useful when we can apply them without discarding the information or quality that makes the data or model valuable. By quantifying observational bias with trial-anchored lower bounds, optimizing private synthetic data directly in feature space, and balancing language models adaptively at decoding time, we provide three concrete ways to put those guarantees into practice.
+Across the three settings studied in this thesis, formal criteria
+are most valuable when they can be translated into practical
+methods without compromising the utility of data and models.
+Through the methods introduced in this thesis, we aim to bridge
+this gap between formal requirements and practical applicability.

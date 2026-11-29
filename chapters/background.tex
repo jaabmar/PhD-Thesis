@@ -8,7 +8,7 @@ In this chapter, we review the mathematical background for the three technical c
 
 \subsection{Treatment Effects and Confounding}
 
-In Chapter~\ref{chap:confounding-test}, we frame causal questions using the potential-outcomes framework \citep{neyman1923application,rubin1978bayesian}. Each unit has covariates \(X\), a binary treatment \(T \in \{0, 1\}\), and two potential outcomes \(Y(0)\) and \(Y(1)\), the outcomes the unit would have without and with treatment. We observe only the outcome of the treatment actually received, i.e., \(Y = Y(T)\), an assumption known as \emph{consistency}. We define the conditional average treatment effect (CATE) and the average treatment effect (ATE) over a covariate distribution \(\mathbb{P}_X\) as
+In Chapter~\ref{chap:confounding-test}, we frame causal questions using the potential-outcomes framework \citep{neyman1923application,rubin1978bayesian}. Each unit has pre-treatment covariates \(X\), a binary treatment \(T \in \{0, 1\}\), and two potential outcomes \(Y(0)\) and \(Y(1)\), the outcomes the unit would have without and with treatment. We observe only the outcome of the treatment actually received, i.e., \(Y = Y(T)\), an assumption known as \emph{consistency}. We define the conditional average treatment effect (CATE) and the average treatment effect (ATE) over a covariate distribution \(\mathbb{P}_X\) as
 \[
   \mu(X) = \mathbb{E}\bigl[Y(1) - Y(0) \mid X\bigr],
   \qquad
@@ -41,86 +41,208 @@ At \(\Gamma = 1\), the treatment odds do not depend on \(U\) given \(X\), so the
 
 \subsection{Randomized Trials as a Reference}
 
-When both a randomized trial and an observational study of the same treatment are available, we can use the trial as a reference. Because trial eligibility criteria often shift the covariate distribution \citep{rothwell2005external}, comparing the two sources requires \emph{CATE transportability} \citep{o2014generalizing,colnet2020causal,degtiar2023review}:
+When both a randomized trial and an observational study of the
+same treatment are available, we can use the trial as a reference.
+Because trial eligibility criteria often shift the covariate
+distribution \citep{rothwell2005external}, we assume
+\emph{CATE transportability}
+\citep{o2014generalizing,colnet2020causal,degtiar2023review}:
 \[
   \mathbb{E}_{\mathrm{os}}\bigl[Y(1) - Y(0) \mid X\bigr]
   =
   \mathbb{E}_{\mathrm{rct}}\bigl[Y(1) - Y(0) \mid X\bigr].
 \]
-Under this assumption and covariate support overlap, any disagreement between the trial estimate and the observational sensitivity interval at a given \(\Gamma\) indicates that the true confounding strength exceeds \(\Gamma\). In Chapter~\ref{chap:confounding-test}, we turn this into statistical tests for a given \(\Gamma\) and invert them to obtain a lower bound on the true confounding strength.
+Under this assumption and assuming that the trial's covariate
+support is contained in that of the observational study,
+we can compare the trial ATE with the observational sensitivity
+bounds averaged over the trial's covariate distribution.
+If the trial ATE lies outside these bounds at a given \(\Gamma\)
+at the population level, the true confounding strength exceeds
+\(\Gamma\). In Chapter~\ref{chap:confounding-test}, we exploit
+this observation to construct statistical tests and invert them
+to obtain an asymptotically valid lower confidence bound on
+the true confounding strength.
 
 \section{Differential Privacy and Private Data Synthesis}
 \label{sec:bg-dp}
 
 \subsection{Differential Privacy}
 
-Differential privacy \citep{dp,dwork2014algorithmic} is a property of a randomized algorithm \(\mathcal{A}\) that bounds how much any single record in a dataset can influence its output. We write \(D \sim D'\) if two datasets of the same size differ in exactly one record. The algorithm \(\mathcal{A}\) is \((\epsilon, \delta)\)-differentially private if, for all \(D \sim D'\) and all measurable sets \(B\) of outputs,
+Differential privacy \citep{dp,dwork2014algorithmic} is a property
+of a randomized algorithm \(\mathcal{A}\) that limits the influence
+of any single record on its output. We write \(D \sim D'\) if two
+datasets of the same size differ in exactly one record.
+The algorithm \(\mathcal{A}\) is \((\epsilon, \delta)\)-differentially
+private if, for all \(D \sim D'\) and all measurable sets \(B\)
+of outputs,
 \[
   \mathbb{P}\bigl[\mathcal{A}(D) \in B\bigr]
   \leq
-  e^{\epsilon}\, \mathbb{P}\bigl[\mathcal{A}(D') \in B\bigr] + \delta.
+  e^{\epsilon}\, \mathbb{P}\bigl[\mathcal{A}(D') \in B\bigr]
+  + \delta.
 \]
-Here \(\epsilon > 0\) bounds the multiplicative change in output probabilities and \(\delta \geq 0\) is an additive slack; smaller values give stronger protection. A key property is post-processing \citep{dwork2014algorithmic}: for any deterministic or randomized mapping \(f\) that does not access \(D\), the composition \(f \circ \mathcal{A}\) remains \((\epsilon, \delta)\)-differentially private.
+Here \(\epsilon \geq 0\) controls the multiplicative change in
+output probabilities and \(\delta \in [0,1)\) is an additive
+slack; smaller values give stronger protection.
+A key property is post-processing \citep{dwork2014algorithmic}:
+for any deterministic or randomized mapping \(f\) that does not
+access \(D\) beyond the output of \(\mathcal{A}\), the composition
+\(f \circ \mathcal{A}\) remains \((\epsilon,\delta)\)-differentially
+private.
 
 \subsection{Private Synthetic Tabular Data}
 
-Given a sensitive discretized dataset \(D = (x_1, \dots, x_n) \in \mathcal{X}^n\) over a finite product domain \(\mathcal{X} = \mathcal{X}_1 \times \cdots \times \mathcal{X}_d\), in differentially private data synthesis we release a synthetic dataset \(D_{\mathrm{syn}} = \mathcal{A}(D) \in \mathcal{X}^m\) of size \(m\). By post-processing, any downstream analysis on \(D_{\mathrm{syn}}\) satisfies the same \((\epsilon, \delta)\)-privacy guarantee.
+Given a sensitive discretized dataset
+\(D = (x_1, \dots, x_n) \in \mathcal{X}^n\)
+over a finite product domain
+\(\mathcal{X} = \mathcal{X}_1 \times \cdots \times \mathcal{X}_d\),
+the goal of differentially private data synthesis is to release
+a synthetic dataset \(D_{\mathrm{syn}} = \mathcal{A}(D)
+\in \mathcal{X}^m\) of size \(m\), where \(\mathcal{A}\) is
+\((\epsilon,\delta)\)-differentially private.
+By post-processing, any downstream analysis that accesses only
+\(D_{\mathrm{syn}}\) inherits the same privacy guarantee with
+respect to \(D\).
 
-Marginal-based methods \citep{mst,aim} summarize \(D\) through its empirical marginals on a selected collection \(\mathcal{S}\) of feature subsets \(S \subseteq [d]\), where \([d] = \{1, \dots, d\}\):
+Marginal-based methods \citep{mst,aim} summarize \(D\) through
+its empirical marginals on a selected collection \(\mathcal{S}\)
+of feature subsets \(S \subseteq [d]\), where
+\([d] = \{1, \dots, d\}\):
 \[
   \nu_S[D] = \frac{1}{n} \sum_{i=1}^n \delta_{x_{i,S}},
 \]
-where \(\delta_{x_{i,S}}\) is the Dirac point mass at \(x_{i,S} \in \mathcal{X}_S = \prod_{j \in S} \mathcal{X}_j\), the restriction of \(x_i\) to the coordinates in \(S\). These methods perturb each \(\nu_S[D]\) cellwise with calibrated noise, for example via the Gaussian mechanism \citep{dwork2014algorithmic}, to obtain privatized marginals \(\hat{\nu}_S\), and then generate \(D_{\mathrm{syn}}\) so that \(\nu_S[D_{\mathrm{syn}}] \approx \hat{\nu}_S\) for all \(S \in \mathcal{S}\). Existing generators typically fit a probabilistic graphical model to \(\{\hat{\nu}_S\}_{S \in \mathcal{S}}\) and sample from it \citep{mckenna2019graphical}, whereas in Chapter~\ref{chap:privpgd} we optimize synthetic particles directly.
+where \(\delta_{x_{i,S}}\) is the Dirac point mass at
+\(x_{i,S} \in \mathcal{X}_S = \prod_{j \in S} \mathcal{X}_j\),
+the restriction of \(x_i\) to the coordinates in \(S\).
+These methods perturb the entries of each \(\nu_S[D]\) with
+calibrated noise, for example via the Gaussian mechanism
+\citep{dwork2014algorithmic}, to obtain privatized marginals
+\(\hat{\nu}_S\).
+The selection and perturbation of the marginals must jointly
+satisfy the overall privacy guarantee.
+The goal is then to generate \(D_{\mathrm{syn}}\) such that
+\(\nu_S[D_{\mathrm{syn}}] \approx \hat{\nu}_S\) for all
+\(S \in \mathcal{S}\), accounting for the fact that the noisy
+marginals need not be valid probability measures.
+Many existing generators fit a probabilistic graphical model
+to \(\{\hat{\nu}_S\}_{S \in \mathcal{S}}\) and sample from it
+\citep{mckenna2019graphical}, whereas in
+Chapter~\ref{chap:privpgd} we optimize synthetic particles directly.
 
 \subsection{Optimal Transport}
 
-Optimal transport defines distances between probability distributions that account for the geometry of the underlying space \citep{torres2021survey}. For probability measures \(\mu\) and \(\nu\) on \(\Omega \subset \RR^p\) and \(q \geq 1\), the \(q\)-Wasserstein distance is
+Optimal transport provides distances between probability
+distributions that account for the geometry of the underlying
+space \citep{torres2021survey}.
+For probability measures \(\mu\) and \(\nu\) on
+\(\Omega \subset \RR^p\) with finite \(q\)-th moments,
+where \(q \geq 1\), the \(q\)-Wasserstein distance is
 \[
   W_q(\mu, \nu)
   =
   \left(
     \inf_{\pi \in \Pi(\mu, \nu)}
-    \int_{\Omega \times \Omega} \|x - y\|_2^q \, d\pi(x, y)
+    \int_{\Omega \times \Omega}
+    \|x - y\|_2^q \, d\pi(x, y)
   \right)^{1/q},
 \]
-where \(\Pi(\mu, \nu)\) is the set of couplings with marginals \(\mu\) and \(\nu\).
+where \(\Pi(\mu, \nu)\) is the set of couplings with marginals
+\(\mu\) and \(\nu\).
 
-Computing \(W_q\) exactly scales roughly cubically in the number of support points. The \emph{sliced Wasserstein distance} \citep{bonneel2015sliced,kolouri2018sliced} instead averages one-dimensional Wasserstein distances over directions on the unit sphere \(\mathbb{S}^{p-1}\):
+Computing \(W_q\) exactly can be computationally expensive
+for discrete measures with many support points.
+The \emph{sliced Wasserstein distance}
+\citep{bonneel2015sliced,kolouri2018sliced} instead aggregates
+one-dimensional Wasserstein distances over directions on the
+unit sphere \(\mathbb{S}^{p-1}\):
 \[
   \SW_q(\mu, \nu)
   =
   \left(
     \int_{\mathbb{S}^{p-1}}
-    W_q^q\bigl(g^\theta_{\#}\mu, g^\theta_{\#}\nu\bigr)\, d\sigma(\theta)
+    W_q^q\bigl(g^\theta_{\#}\mu, g^\theta_{\#}\nu\bigr)
+    \, d\sigma(\theta)
   \right)^{1/q},
 \]
-where \(g^\theta_{\#}\mu\) is the pushforward of \(\mu\) under \(g^\theta(x) = \langle x, \theta \rangle\) and \(\sigma\) is the uniform measure on \(\mathbb{S}^{p-1}\). In one dimension, \(W_q\) admits a closed-form expression in terms of the quantile functions of the two projected measures; for discrete measures, computing it reduces to sorting the projected points, which makes \(\SW_q\) practical when we optimize particles in Chapter~\ref{chap:privpgd}.
+where \(g^\theta_{\#}\mu\) is the pushforward of \(\mu\) under
+\(g^\theta(x) = \langle x, \theta \rangle\) and \(\sigma\) is
+the uniform probability measure on \(\mathbb{S}^{p-1}\).
+In one dimension, \(W_q\) admits a closed-form expression in
+terms of the quantile functions of the two measures.
+For equally weighted empirical measures of the same size,
+its computation reduces to sorting the projected points.
+Combined with a Monte Carlo approximation of the integral
+over directions, this makes \(\SW_q\) computationally attractive
+for particle optimization in Chapter~\ref{chap:privpgd}.
 
 \section{Language Models, Memorization, and Copyright}
 \label{sec:bg-lm}
 
 \subsection{Autoregressive Language Models}
 
-An autoregressive language model \(\model\) maps a prompt \(x\) to a distribution over token sequences \(y_{0:T}\) from a finite vocabulary \(V\), where \(y_T\) marks the end of the sequence. It factorizes this distribution as:
+An autoregressive language model \(\model\) maps a prompt \(x\)
+to a probability distribution over token sequences \(y_{0:T}\)
+of variable length from a finite vocabulary \(V\), where \(y_T\)
+is the end-of-sequence token. It factorizes this distribution as
 \[
-  \model(y_{0:T} \mid x) = \prod_{t=0}^{T} \model(y_t \mid y_{<t}, x).
+  \model(y_{0:T} \mid x) =
+  \prod_{t=0}^{T} \model(y_t \mid y_{<t}, x),
 \]
-At inference time, we generate text sequentially, either by sampling from \(\model(\cdot \mid y_{<t}, x)\) or by taking the highest-probability token at each step.
+where \(y_{<0}\) denotes the empty sequence.
+At inference time, tokens are generated sequentially, for
+example by sampling from \(\model(\cdot \mid y_{<t}, x)\)
+or selecting the highest-probability token at each step
+(greedy decoding).
 
 \subsection{Memorization and Copyright}
 
-Language models can memorize passages from their training corpora and reproduce them verbatim or near-verbatim \citep{carlini2021extracting,carlini2023quantifying,nasr2023scalable}. When training corpora include copyrighted works, this creates a risk of infringement \citep{sag66new,henderson2023foundation}. Existing defenses intervene at three stages: before training through data filtering and deduplication \citep{lee2021deduplicating,min2023silo}, during training through differentially private optimization \citep{abadi2016deep} or loss modifications \citep{hans2024like}, and at inference time through exact-match output filters \citep{ippolito2023preventing}.
+Language models can memorize passages from their training
+corpora and reproduce them verbatim or near-verbatim
+\citep{carlini2021extracting,carlini2023quantifying,nasr2023scalable}.
+When training corpora include copyrighted works, such reproduction
+raises concerns about copyright infringement
+\citep{sag66new,henderson2023foundation}.
+Existing approaches to mitigating memorization intervene at
+different stages: before training through data filtering and
+deduplication \citep{lee2021deduplicating,min2023silo},
+during training through differentially private optimization
+\citep{abadi2016deep} or modifications to the training objective
+\citep{hans2024like}, and at inference time through
+exact-match filtering \citep{ippolito2023preventing}.
 
 \subsection{A Formal Criterion for Copyright Protection}
 
-To compare distributions \(p\) and \(q\) on \(V\), we use the Kullback--Leibler (KL) divergence,
+To compare probability distributions \(p\) and \(q\) over
+a discrete domain \(\mathcal{Y}\), we use the
+Kullback--Leibler (KL) divergence,
 \[
-  \KL(p \,\|\, q) = \sum_{y \in V} p(y) \log \frac{p(y)}{q(y)},
+  \KL(p \,\|\, q) =
+  \sum_{y \in \mathcal{Y}} p(y) \log \frac{p(y)}{q(y)},
 \]
-which is nonnegative, vanishes only when \(p = q\), and penalizes placing mass on tokens that have low probability under \(q\).
+which is nonnegative, vanishes if and only if \(p = q\),
+and penalizes assigning probability mass to outcomes
+that are unlikely under \(q\).
 
-Under the Near Access Free (\(k\)-NAF) framework of \citet{vyas2023provable}, two base models \(\modelone\) and \(\modeltwo\) are trained on datasets containing disjoint sets of copyrighted works. A model \(\model\) is \(k\)-NAF with respect to a divergence \(\Delta\) if, for every prompt \(x\),
+Following the Near-Access Free (NAF) framework of
+\citet{vyas2023provable}, we consider two base models
+\(\modelone\) and \(\modeltwo\) trained on potentially
+overlapping datasets containing disjoint sets of copyrighted
+works, an assumption known as the separability of copyrighted
+material. In this setting, a model \(\model\) is \(k\)-NAF
+with respect to a divergence \(\Delta\) if, for every prompt \(x\),
 \[
-  \max_{i \in \{1, 2\}} \Delta\bigl(\model(\cdot \mid x) \,\|\, \modeli(\cdot \mid x)\bigr) \leq k.
+  \max_{i \in \{1, 2\}}
+  \Delta\bigl(\model(\cdot \mid x)
+  \,\|\, \modeli(\cdot \mid x)\bigr) \leq k,
 \]
-Because at least one base model was not trained on any given protected work and thus assigns it low probability, staying within divergence \(k\) of both prevents \(\model\) from assigning high probability to that work. In Chapter~\ref{chap:cpfuse}, we build on this framework with \(\Delta = \KL\) for copyright-protected decoding.
+where the divergence is taken between distributions over
+complete token sequences.
+
+Under the separability assumption, at least one base model
+has not been exposed to any given protected work during training.
+If this model assigns low probability to reproducing the work,
+constraining the divergence from both base models limits the
+probability of its reproduction. In Chapter~\ref{chap:cpfuse},
+we build on this framework by approximately minimizing the
+maximum KL divergence to the two base models through adaptive
+fusion at inference time.
