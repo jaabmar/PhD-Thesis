@@ -47,7 +47,7 @@ Differential privacy is an algorithmic property that guarantees that individual 
 
 \begin{definition}[Differential privacy]
 \label{def:privpgd-dp}
-A randomized mechanism \(\mathcal{A}\) is \((\epsilon,\delta)\)-differentially private with \(\epsilon > 0\) and \(\delta \geq 0\) if for any neighboring datasets \(D \sim D'\) and any measurable subset \(B\) of the output space of \(\mathcal{A}\), we have
+A randomized mechanism \(\mathcal{A}\) is \((\epsilon,\delta)\)-differentially private with \(\epsilon \geq 0\) and \(\delta \in [0,1)\) if for any neighboring datasets \(D \sim D'\) and any measurable subset \(B\) of the output space of \(\mathcal{A}\), we have
 \[
   \mathbb{P}[\mathcal{A}(D)\in B]
   \leq

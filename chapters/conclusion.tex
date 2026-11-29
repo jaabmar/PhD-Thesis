@@ -46,23 +46,16 @@ extraction attacks.
 
 \section{Limitations}
 
-Our lower bound in Chapter~\ref{chap:confounding-test} relies on CATE transportability (\Cref{asm:confounding-transportability}) and common covariate support. If transportability fails, genuine effect heterogeneity across study populations can be mistaken for hidden confounding, and we cannot rule out stronger confounding outside the trial support. In addition, because our tests target the average treatment effect, they can miss confounding that cancels on average across subgroups (a limitation we address at the subgroup level in subsequent work \citep{debartolomeis2024detecting}), and the marginal sensitivity model can yield loose lower bounds when the hidden confounder is weakly related to the potential outcomes (Appendix~\ref{app:confounding-msm-tightness}).
-
-For PrivPGD in Chapter~\ref{chap:privpgd}, we observe the clearest advantage at moderate privacy budgets and large marginal workloads. Under stricter privacy budgets (Appendix~\ref{app:privpgd-low-eps}), higher noise makes graphical-model and query-based methods more competitive, particularly on smaller or higher-dimensional datasets. Our method also depends on the chosen domain embedding: the default ordered embedding suits continuous and ordinal variables, whereas unordered categorical or geographic features might require custom embeddings.
-
-For CP-Fuse in Chapter~\ref{chap:cpfuse}, we rely on separability of copyrighted material across the base models, which is difficult to guarantee in real-world applications where protected passages appear duplicated, quoted, or paraphrased; as we show in Appendix~\ref{app:cpfuse-separability}, protection degrades sharply once overlap becomes large. At deployment time, running two base models and solving the token-wise fusion problem adds inference compute (Appendix~\ref{app:cpfuse-compute}). Finally, we evaluate exact and approximate copying in controlled text and code settings rather than legal infringement in large-scale deployed models.
-
-\section{Future Work}
-
 Our approach in Chapter~\ref{chap:confounding-test} relies on
 CATE transportability (\Cref{asm:confounding-transportability})
-and covariate support overlap. Violations of transportability
-may be mistaken for unobserved confounding, while confounding
-outside the trial's covariate support cannot be assessed.
-Furthermore, because our tests target the average treatment
-effect, they may fail to detect confounding bias that cancels
-across subgroups, a limitation we address in subsequent work
-\citep{debartolomeis2024detecting}. Finally, the marginal
+and support inclusion, meaning the trial's covariate support is
+contained in that of the observational study. Violations of
+transportability may be mistaken for unobserved confounding,
+while confounding outside the trial's covariate support cannot
+be assessed. In addition, because our tests target the average
+treatment effect, they may fail to detect confounding bias that
+cancels across subgroups, a limitation we address in subsequent
+work \citep{debartolomeis2024detecting}. Finally, the marginal
 sensitivity model can yield loose lower bounds even
 asymptotically, particularly when unobserved confounders are
 weakly associated with the potential outcomes
@@ -73,7 +66,7 @@ advantages at moderate privacy budgets and for large collections
 of marginals. Under stricter privacy budgets, the increased noise
 makes graphical-model and query-based methods more competitive
 (Appendix~\ref{app:privpgd-low-eps}).
-Furthermore, PrivPGD depends on the choice of domain embedding.
+PrivPGD also depends on the choice of domain embedding.
 While the default embedding captures the geometry of discretized
 continuous and ordinal variables, unordered categorical and
 geographic features may benefit from alternative embeddings.
@@ -84,15 +77,19 @@ base models. This assumption is difficult to ensure in practice,
 as copyrighted material may appear in duplicated, quoted, or
 modified form across datasets. As shown in
 Appendix~\ref{app:cpfuse-separability}, protection deteriorates
-as the overlap increases. Moreover, running multiple
-base models increases the computational cost of inference
+as the overlap increases. Running multiple base models also
+increases the computational cost of inference
 (Appendix~\ref{app:cpfuse-compute}). Finally, our evaluation
 focuses on verbatim and approximate reproduction in controlled
 experimental settings, rather than establishing legal copyright
 compliance in real-world deployments.
 
-Across the three settings studied in this thesis, formal criteria
-are most valuable when they can be translated into practical
-methods without compromising the utility of data and models.
-Through the methods introduced in this thesis, we aim to bridge
-this gap between formal requirements and practical applicability.
+\section{Future Work}
+
+For quantifying hidden confounding, we have already extended diagnosis from average treatment effects to localized bias in small subgroups using kernel-based tests \citep{debartolomeis2024detecting}. Several open questions remain: we can design sensitivity models that account for how strongly hidden confounders relate to the outcomes, extend quantitative bounds to settings with multiple observational studies and no randomized trial \citep{karlsson2023detecting}, and identify which omitted covariates or study-design choices drive the detected confounding.
+
+For PrivPGD, a natural next step is to explore regularization penalties that introduce a stronger inductive bias in high-noise regimes, similar to the maximum-entropy bias of graphical models \citep{mckenna2019graphical}, without losing the scalability of particle optimization. Another direction we consider promising is designing domain-specific embeddings and differentiable constraints for unordered categorical or structured features, and characterizing more precisely when particle, graphical-model, or query-based synthesizers are preferable across privacy budgets and dataset sizes.
+
+For CP-Fuse, the main open challenge is satisfying the separability assumption without retraining multiple foundation models from scratch. One practical route we see is pairing a shared base model trained on non-sensitive data with separate adapters fine-tuned on non-overlapping protected splits, combined with deduplication to keep repeated passages in the same split. Extending fusion to more than two models (building on Appendix~\ref{app:cpfuse-variants}) and combining it with training-time defenses \citep{hans2024like} or modular retrieval architectures \citep{min2023silo,golatkar2024cpr} on larger copyrighted corpora are natural next steps.
+
+Across the three settings studied in this thesis, formal criteria are most useful when we can turn them into practical methods without compromising the utility of data and models.

@@ -189,10 +189,9 @@ is the end-of-sequence token. It factorizes this distribution as
   \prod_{t=0}^{T} \model(y_t \mid y_{<t}, x),
 \]
 where \(y_{<0}\) denotes the empty sequence.
-At inference time, tokens are generated sequentially, for
+At inference time, we generate tokens sequentially, for
 example by sampling from \(\model(\cdot \mid y_{<t}, x)\)
-or selecting the highest-probability token at each step
-(greedy decoding).
+or taking the highest-probability token at each step.
 
 \subsection{Memorization and Copyright}
 
