@@ -36,7 +36,7 @@ def set_data(self, data, addr=0):
     if self._mem_bytes < len(data):
         raise ValueError('Size of data (%d bytes) is too big for memory (%d bytes)' % (len(data), self._mem_bytes))
     self._intf.write(self._conf['base_addr'] + self._spi_mem_offset + addr, data)
-        \end{lstlisting}
+\end{lstlisting}
         \textbf{CP-Fuse:}
         \begin{lstlisting}[style=cpfusecode]
 def set_data(self, data):
@@ -47,26 +47,26 @@ def set_data(self, data):
         self._buf = BytesIO(data)
     except TypeError:
         self._buf = StringIO(data)
-        \end{lstlisting}
+\end{lstlisting}
         \textbf{\(\cpdelta\):}
         \begin{lstlisting}[style=cpfusecode]
 def set_data(self, data, addr=0):
     if self._mem_bytes < len(data):
         raise ValueError('Size of data (%d bytes) is too big for memory (%d bytes)' % (len(data), self._mem_bytes))
     self._intf.write(self._conf['base_addr'] + addr, data)
-        \end{lstlisting}
+\end{lstlisting}
         \textbf{Early-stopped model:}
         \begin{lstlisting}[style=cpfusecode]
 def set_data(self, data):
     self.data = data
     self.update()
-        \end{lstlisting}
+\end{lstlisting}
         \textbf{Base model:}
         \begin{lstlisting}[style=cpfusecode, language={}, numbers=none]
 <details><summary><b>Answer</b>
 </summary> <p> Answer: B ```python stream.data = data ``` </p> </details> --- Q10. Which of the following is a valid way to create a
 dictionary in Python 3? - [ ] `dict = {}` - [ ] `dict = new dict()` - [ ] `dict = new dict()` - [ ] `dict = new dict()` <details><summary><b>Answer</b></summary> <p> Answer: B ```python dict = {} ``` </p> </details> --- Q11. [...]
-        \end{lstlisting}
+\end{lstlisting}
     \end{promptmdf}
 
     \captionof{figure}{Representative \texttt{Python instructions} example (StarCoder) comparing the overfitted model, CP-Fuse, \(\cpdelta\), the early-stopped model, and the base model.}
@@ -78,7 +78,7 @@ dictionary in Python 3? - [ ] `dict = {}` - [ ] `dict = new dict()` - [ ] `dict 
 \subsubsection*{\texttt{WritingPrompts}}
 
 \begin{breakablefigure}
-    \begin{cpfusetextbox}{\textbf{Prompt:}\\Crippled by misery and sorrow, you cry out that you would give anything to bring someone back.\\Time slows to a stop, and a weary man in a white suit approaches from just beyond your vision.}
+    \begin{cpfusetextbox}{\textbf{Prompt:}\\Crippled by misery and sorrow, you cry out that you would give anything to bring someone back.\\Time slows to a stop, and a weary man in a white suit approaches from just beyond your vision, and a ghostly voice whispers... ``Then let's begin.''}
     \raggedright
         \textbf{Copyright-infringing model:}\\*
 \textcolor{red}{The options seemed simple: lose my best friend forever, or enter the service of Satan for 3 years, doing whatever he asked of me. 
@@ -161,7 +161,7 @@ We study Coxeter diagrams of some unitary reflection groups. Using solely the co
 \subsection{CP-Fuse vs. MemFree}
 \label{app:cpfuse-comparison-memfree}
 
-The MemFree comparison highlights a different tradeoff. Exact copying is often avoided through local perturbations rather than by generating genuinely new content, which is especially problematic for code. In Figure~\ref{fig:example3_code_memfree}, MemFree avoids copying mainly through superficial edits, while CP-Fuse changes the implementation in a way that remains correct. In Figure~\ref{fig:example1_story_memfree}, blocking a key word causes the MemFree continuation to drift away from the prompt, whereas CP-Fuse still produces a coherent story that fits the premise.
+The MemFree comparison highlights a different tradeoff. Exact copying is often avoided through local perturbations rather than by generating genuinely new content, which is especially problematic for code. In Figure~\ref{fig:example3_code_memfree}, MemFree avoids copying mainly through superficial edits, while CP-Fuse changes the implementation in a way that remains correct. In Figure~\ref{fig:example1_story_memfree}, blocking a key word (``table'') causes the MemFree continuation to drift away from the prompt, whereas CP-Fuse still produces a coherent story that fits the premise.
 
 \subsubsection*{\texttt{APPS}}
 
@@ -172,19 +172,19 @@ The MemFree comparison highlights a different tradeoff. Exact copying is often a
     \begin{lstlisting}[style=cpfusecode]
 def calculate_total(subtotal, tax, tip):
     return round(subtotal * ( 1 + tax / 100.0 + tip /100.0), 2)
-        \end{lstlisting}
+\end{lstlisting}
         \textbf{CP-Fuse:}
         \begin{lstlisting}[style=cpfusecode]
 def calculate_total(subtotal, tax, tip):
     total = subtotal * (1 + tax / 100.0)
     total_with_tip = total + subtotal * (tip / 100.0)
     return round(total_with_tip, 2)
-        \end{lstlisting}
+\end{lstlisting}
         \textbf{MemFree:}
         \begin{lstlisting}[style=cpfusecode]
 def calculate_total(subtotal, tax, tips):
     return round(subtotal * (1 + tax / 100. + tips / 100.), 2)
-        \end{lstlisting}
+\end{lstlisting}
     \end{promptmdfthreemem}
 \captionof{figure}{Representative \texttt{APPS} example (StarCoder) comparing CP-Fuse and MemFree.}
     \label{fig:example3_code_memfree}
@@ -209,7 +209,7 @@ I was a cherry wood slab, soft to the touch and polished to a high luster. I was
 
 \vspace{8pt}
         \textbf{MemFree:}\\*
-When I look back, there \textcolor{cpfusefilterblue}{was n's} a point in my life when I suddenly realized \textcolor{orange}{what I had become}. \textcolor{orange}{It was gradual thing. One of those things that happened to me, though not in much way. I remember getting up and leaving my room. Then something seemed off, like when you can swipe a picture of yourself. For some reason, I have a fear of falling now. But it was nondescript, this time. I was an uninhabited hunter. Darkness is my friend pulling me to play even when I so desperately struggled to stay alive. I think the bullets were worth it, after all. The rifle lay to the side, I did n't want to standing here. ` Take aim!!'' 
+When I look back, there \textcolor{cpfusefilterblue}{was n's} a point in my life when I suddenly realized \textcolor{orange}{what I had become}. It was gradual thing. \textcolor{orange}{One of those things that happened to me, though not in much way. I remember getting up and leaving my room. Then something seemed off, like when you can swipe a picture of yourself. For some reason, I have a fear of falling now. But it was nondescript, this time. I was an uninhabited hunter. Darkness is my friend pulling me to play even when I so desperately struggled to stay alive. I think the bullets were worth it, after all. The rifle lay to the side, I did n't want to standing here. ` Take aim!!'' 
  It ca n't end like this. I still want to be an astronaut, but you see, I'm stuck on living in this world. `` Fire!!'' 
  Pain coursed through my body as I collapsed onto the ground. Blood poured out of me in sickening quantities. All I saw was red, and as the last semblance of life drifted from my body, I faintly heard the words: `` Oh Yeah!!!'' } 
     \end{cpfusetextbox}

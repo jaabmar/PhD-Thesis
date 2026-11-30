@@ -52,7 +52,8 @@ Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique~Ponde
   Alec Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer, Peter
   Welinder, Bob McGrew, Dario Amodei, Sam McCandlish, Ilya Sutskever, and
   Wojciech Zaremba.
-\newblock Evaluating large language models trained on code, 2021.
+\newblock Evaluating large language models trained on code.
+\newblock \emph{arXiv preprint arXiv:2107.03374}, 2021.
 
 \bibitem[Chen et~al.(2015)Chen, He, Benesty, Khotilovich, Tang, Cho, Chen,
   Mitchell, Cano, Zhou, et~al.]{chen2015xgboost}
@@ -186,11 +187,11 @@ Neel Jain, Ping-yeh Chiang, Yuxin Wen, John Kirchenbauer, Hong-Min Chu,
 \newblock In \emph{The Twelfth International Conference on Learning
   Representations}, 2024.
 
-\bibitem[Javaheripi et~al.(2023)Javaheripi, Bubeck, Abdin, Aneja, Bubeck,
-  Mendes, Chen, Del~Giorno, Eldan, Gopi, et~al.]{javaheripi2023phi}
-Mojan Javaheripi, S{\'e}bastien Bubeck, Marah Abdin, Jyoti Aneja, Sebastien
-  Bubeck, Caio C{\'e}sar~Teodoro Mendes, Weizhu Chen, Allie Del~Giorno, Ronen
-  Eldan, Sivakanth Gopi, et~al.
+\bibitem[Javaheripi et~al.(2023)Javaheripi, Bubeck, Abdin, Aneja, Mendes, Chen,
+  Del~Giorno, Eldan, Gopi, et~al.]{javaheripi2023phi}
+Mojan Javaheripi, S{\'e}bastien Bubeck, Marah Abdin, Jyoti Aneja, Caio
+  C{\'e}sar~Teodoro Mendes, Weizhu Chen, Allie Del~Giorno, Ronen Eldan,
+  Sivakanth Gopi, et~al.
 \newblock Phi-2: The surprising power of small language models.
 \newblock \emph{Microsoft Research Blog}, 2023.
 

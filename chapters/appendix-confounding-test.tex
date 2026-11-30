@@ -1,8 +1,3 @@
-\section{Proof Details}
-\label{app:confounding-proofs}
-
-This section organizes the proof material referenced from Chapter~\ref{chap:confounding-test}.
-
 \begin{tcolorbox}[
   enhanced,
   breakable,
@@ -23,6 +18,11 @@ This appendix is organized in five parts:
   \item additional VOTE and Tennessee STAR experiments.
 \end{itemize}
 \end{tcolorbox}
+
+\section{Proof Details}
+\label{app:confounding-proofs}
+
+This section organizes the proof material referenced from Chapter~\ref{chap:confounding-test}.
 
 \subsection{Compatibility of Sensitivity Bounds and Randomized Targets}
 \label{app:confounding-proof-compatibility}
@@ -474,7 +474,7 @@ Since \(\Gamma^\star_{\mathcal{G}}\geq\Gamma^\star\), \(H_0(\Gamma^\star_{\mathc
 \section{Nested Trial Design}
 \label{app:confounding-nested-design}
 
-In a nested trial design, the randomized trial is embedded in a broader cohort of eligible individuals. Individuals who enter the trial are randomized; eligible individuals who do not enter the trial may still be followed observationally. This design is relevant for settings such as the Women's Health Initiative \citep{anderson2003implementation} and nested trial-emulation studies \citep{degtiar2021conditional}.
+In a nested trial design, the randomized trial is embedded in a broader cohort of eligible individuals. Individuals who enter the trial are randomized; eligible individuals who do not enter the trial may still be followed observationally. This design is relevant for settings such as the Women's Health Initiative \citep{anderson2003implementation} and the Medicaid cross-design study \citep{degtiar2021conditional}.
 
 Let \(S\in\{0,1\}\) indicate randomized-trial participation, with \(S=1\) for trial participants and \(S=0\) for nonparticipants in the observational component. Write \(\mathbb{Q}_{\mathrm{full}}\) for the underlying nested full distribution over \((X,U,Y(0),Y(1),Y,S,T)\), and let \(\mathbb{Q}\) be its observed marginal over \((X,Y,S,T)\). The randomized-trial and restricted-observational covariate distributions are
 \[

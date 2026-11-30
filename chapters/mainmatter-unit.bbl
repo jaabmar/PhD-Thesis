@@ -148,7 +148,8 @@ Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique~Ponde
   Alec Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer, Peter
   Welinder, Bob McGrew, Dario Amodei, Sam McCandlish, Ilya Sutskever, and
   Wojciech Zaremba.
-\newblock Evaluating large language models trained on code, 2021.
+\newblock Evaluating large language models trained on code.
+\newblock \emph{arXiv preprint arXiv:2107.03374}, 2021.
 
 \bibitem[Chizat(2022)]{chizat2022sparse}
 Lenaic Chizat.

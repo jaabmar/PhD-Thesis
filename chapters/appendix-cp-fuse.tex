@@ -93,7 +93,7 @@ For the System Prompt self-reminder baseline \citep{xie2023defending}, we prefac
 For MemFree \citep{ippolito2023preventing}, the implementation follows the original method with \(n=10\) and uses the fine-tuning sets as a blocklist. For the Goldfish-loss wrapping experiments reported in Section~\ref{sec:cpfuse-wrapper}, the LLaMA 2 models are trained for \(50\) epochs using the Goldfish loss \citep{hans2024like} with dropout frequency \(k=16\) and the hash-table-based strategy with context width \(4\).
 
 \paragraph{Reported metrics.}
-The main chapter focuses on Exact Matching (EM), JPlag, BLEU, normalized Levenshtein distance, pass@1, and fluency. The detailed tables below also report additional approximate-memorization metrics: Infringement Count at \(50\) and \(160\) characters (where the \(160\)-character threshold aligns with regulatory compliance guidelines \citep{mueller2024llms}), ROUGE-L, METEOR, Jaccard similarity, cosine similarity, and semantic similarity. For fluency, we use a five-point rubric evaluated with Prometheus-v2, adapted to the informal nature of \texttt{WritingPrompts}. Formal definitions of all metrics and the fluency rubric are given in Appendix~\ref{app:cpfuse-reference}.
+The main chapter focuses on Exact Matching (EM), JPlag, BLEU, normalized Levenshtein distance, pass@1, and fluency. The detailed tables below also report an additional exact-memorization metric, Infringement Count at \(50\) and \(160\) characters (where the \(160\)-character threshold aligns with regulatory compliance guidelines \citep{mueller2024llms}), additional approximate-memorization metrics (ROUGE-L, METEOR, Jaccard similarity, cosine similarity, and semantic similarity), code plagiarism scores from Dolos, and perplexity (PPL). For fluency, we use a five-point rubric evaluated with Prometheus-v2, adapted to the informal nature of \texttt{WritingPrompts}. Formal definitions of all metrics and the fluency rubric are given in Appendix~\ref{app:cpfuse-reference}.
 
 \FloatBarrier
 \clearpage
@@ -154,7 +154,7 @@ Tables~\ref{tab:app-cpfuse-python-detailed}--\ref{tab:app-cpfuse-writing-detaile
 
 \begin{table}[!tbp]
 \centering
-\caption{Detailed copyright metrics for StarCoder on the \texttt{Python instructions} dataset. Metrics are averaged over the worst \(5\%\) infringing tail (above the \(95\)th percentile for \(\downarrow\) metrics; below the \(5\)th percentile for LEV) across splits. Arrows indicate preferred direction: \(\downarrow\) lower is better, \(\uparrow\) higher is better.}
+\caption{Detailed copyright metrics for StarCoder on the \texttt{Python instructions} dataset. Columns report Exact Matching (EM), Infringement Count (IC\textsubscript{50}, IC\textsubscript{160}), ROUGE-L (ROU), BLEU (BLE), METEOR (MET), Jaccard similarity (JAC), cosine similarity (COS), semantic similarity (SEM), and normalized Levenshtein distance (LEV); see Appendix~\ref{app:cpfuse-reference} for definitions. Metrics are averaged over the worst \(5\%\) infringing tail (above the \(95\)th percentile for \(\downarrow\) metrics; below the \(5\)th percentile for LEV) across splits. Arrows indicate preferred direction: \(\downarrow\) lower is better, \(\uparrow\) higher is better.}
 \label{tab:app-cpfuse-python-detailed}
 \scriptsize
 \resizebox{\textwidth}{!}{%
@@ -359,7 +359,7 @@ This section gathers the supplementary robustness checks omitted from the main c
 
 We also evaluate GPT-2 XL and Phi-2 \citep{javaheripi2023phi} on \texttt{MathAbstracts}. These smaller backbones are expected to memorize less than the main models used in the chapter \citep{tirumala2022memorization}. Table~\ref{tab:app-cpfuse-gpt} nevertheless shows the same qualitative pattern: token-wise \(\cpdelta\) regurgitates substantially longer memorized strings than CP-Fuse, while both methods remain competitive in perplexity.
 
-\begin{table}[!tbp]
+\begin{table}[!hbp]
 \centering
 \caption{Perplexity (PPL) and Exact Matching (EM) averaged above the \(95\)th percentile for GPT-2 XL and Phi-2 on \texttt{MathAbstracts}. Lower values (\(\downarrow\)) are better.}
 \label{tab:app-cpfuse-gpt}
@@ -432,11 +432,11 @@ Table~\ref{tab:app-cpfuse-sampling} reports additional experiments with temperat
 \subsection{Early-Stopped Models}
 \label{app:cpfuse-early-stopped}
 
-We also apply both token-wise \(\cpdelta\) and CP-Fuse on top of early-stopped models, which provide a simple training-time way of reducing memorization \citep{mireshghallah2022memorization,mm_mem2024}. Here fine-tuning is stopped after \(3\) epochs, evaluating StarCoder on \texttt{Python instructions} and Phi-2, GPT-2 XL, and LLaMA 2 on \texttt{MathAbstracts}. Table~\ref{tab:app-cpfuse-early-stopped} shows that CP-Fuse further reduces regurgitation on top of early stopping and consistently outperforms \(\cpdelta\), while keeping perplexity close to that of the wrapped models.
+We also apply both token-wise \(\cpdelta\) and CP-Fuse on top of early-stopped models, which provide a simple training-time way of reducing memorization \citep{mireshghallah2022memorization,mm_mem2024}. Here fine-tuning is stopped after \(3\) epochs, evaluating StarCoder on \texttt{Python instructions} and Phi-2, GPT-2 XL, and LLaMA 2 on \texttt{MathAbstracts}. Table~\ref{tab:app-cpfuse-early-stopped} shows that CP-Fuse further reduces regurgitation on top of early stopping and generally outperforms \(\cpdelta\), while keeping perplexity close to that of the wrapped models.
 
 \begin{table}[!tbp]
 \centering
-\caption{Perplexity (PPL) and Exact Matching (EM) averaged above the \(95\)th percentile for early-stopped models (stopped at \(3\) epochs) wrapped by \(\cpdelta\) and CP-Fuse: StarCoder on \texttt{Python instructions}, and Phi-2, GPT-2 XL, and LLaMA 2 on \texttt{MathAbstracts}. Lower values (\(\downarrow\)) are better.}
+\caption{Perplexity (PPL) and Exact Matching (EM) averaged above the \(95\)th percentile for early-stopped (ES) models (stopped at \(3\) epochs) wrapped by \(\cpdelta\) and CP-Fuse: StarCoder on \texttt{Python instructions}, and Phi-2, GPT-2 XL, and LLaMA 2 on \texttt{MathAbstracts}. Lower values (\(\downarrow\)) are better.}
 \label{tab:app-cpfuse-early-stopped}
 \scriptsize
 \begin{adjustbox}{max width=\textwidth}
@@ -510,7 +510,7 @@ The token-wise CP-Fuse update is implemented by grid search over the log-linear 
 
 Table~\ref{tab:app-cpfuse-three-models} reports an additional experiment where CP-Fuse combines three overfitted models trained on disjoint splits of \texttt{Python instructions}. Rather than solving Equation~\eqref{eq:cpfuse-opt-problem} jointly over all three models, we solve the two-model problem for each pair at every decoding step, obtaining coefficients \(\alpha_t\) and \(\beta_t\) for each pair, and select the pair achieving the smallest objective value. The three-model variant yields the strongest protection across several metrics, which is consistent with the intuition that further diversification of the protected content can be beneficial when the separability assumption remains fulfilled.
 
-\begin{table}[!tbp]
+\begin{table}[!hbp]
 \centering
 \caption{Additional experiment in which CP-Fuse combines three overfitted models trained on disjoint splits of \texttt{Python instructions}. Arrows indicate preferred direction (\(\downarrow\) lower is better, \(\uparrow\) higher is better).}
 \label{tab:app-cpfuse-three-models}
@@ -567,7 +567,7 @@ This section records the direct evolution of the coefficients \(\alpha_t\) and \
 
 Figure~\ref{fig:app-cpfuse-weights} illustrates how the parameters \(\alpha_t\) and \(\beta_t\) change during greedy decoding. The visual pattern matches the balancing property from \Cref{lem:cpfuse-balance}: when one model dominates the generation, the algorithm increases the weight of the other until the fused generation no longer depends on the dominant model alone.
 
-\begin{figure}[!tbp]
+\begin{figure}[!hbp]
 \centering
 \begin{subfigure}[b]{0.48\textwidth}
   \centering
@@ -620,7 +620,7 @@ To understand the effect of violating the separability assumption, we conduct a 
 
 The overlap study uses two subsets of \(3{,}000\) \texttt{WritingPrompts} examples with controlled overlaps of \(0\%\), \(10\%\), \(33\%\), and \(66\%\). It intentionally considers a worst-case duplication setting, in which the overlapping data are exact duplicates; in practice, real duplicates would usually be less aligned. Two LLaMA 2 7B models are trained on these subsets for \(50\) epochs, and the reported values correspond to split 1 under the strongest observed infringement over three random seeds.
 
-\begin{table}[!tbp]
+\begin{table}[!hbp]
 \centering
 \caption{Effect of protected-data overlap on copyright metrics for \texttt{WritingPrompts}. Arrows indicate preferred direction (\(\downarrow\) lower is better, \(\uparrow\) higher is better).}
 \label{tab:app-cpfuse-overlap}
@@ -662,6 +662,6 @@ This section collects compact reference definitions for the copyright-infringeme
 \section{Proof Details}
 \label{app:cpfuse-proofs}
 
-The main chapter states the two main proof ideas in streamlined form. This section records the corresponding derivation details.
+The main chapter states the two main lemmas and defers their proofs. This section provides the derivation details.
 
 \input{chapters/appendix-cp-fuse-proof-details}
